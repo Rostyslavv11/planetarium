@@ -43,6 +43,7 @@ share/python-wheels/
 *.egg
 MANIFEST
 .idea/
+django_planetarium/__pycache__/settings.cpython-314.pyc
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
