@@ -5,10 +5,14 @@ from django.db import models
 
 class ShowSession(models.Model):
     astronomy_show = models.ForeignKey(
-        "AstronomyShow", on_delete=models.CASCADE, related_name="show_sessions"
+        "AstronomyShow",
+        on_delete=models.CASCADE,
+        related_name="show_sessions"
     )
     planetarium_dome = models.ForeignKey(
-        "PlanetariumDome", on_delete=models.CASCADE, related_name="show_sessions"
+        "PlanetariumDome",
+        on_delete=models.CASCADE,
+        related_name="show_sessions"
     )
     show_time = models.DateTimeField()
 
@@ -38,7 +42,10 @@ class AstronomyShow(models.Model):
 
 class ShowTheme(models.Model):
     name = models.CharField(max_length=100)
-    astronomy_show = models.ManyToManyField(AstronomyShow, related_name="themes")
+    astronomy_show = models.ManyToManyField(
+        AstronomyShow,
+        related_name="themes"
+    )
 
     def __str__(self):
         return self.name
@@ -72,7 +79,9 @@ class Ticket(models.Model):
                 )
 
     def clean(self):
-        if self.show_session_id is None or self.row is None or self.seat is None:
+        if (self.show_session_id is None
+                or self.row is None
+                or self.seat is None):
             return
         Ticket.validate_ticket(
             self.row,
@@ -96,7 +105,9 @@ class Ticket(models.Model):
 class Reservation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reservations"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="reservations"
     )
 
     class Meta:

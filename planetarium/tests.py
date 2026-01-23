@@ -61,7 +61,10 @@ def sample_planetarium_dome(**params):
 
 def sample_show_session(**params):
     astronomy_show = params.pop("astronomy_show", sample_astronomy_show())
-    planetarium_dome = params.pop("planetarium_dome", sample_planetarium_dome())
+    planetarium_dome = params.pop(
+        "planetarium_dome",
+        sample_planetarium_dome()
+    )
     defaults = {
         "show_time": timezone.now(),
         "astronomy_show": astronomy_show,
@@ -205,7 +208,9 @@ class AuthenticatedShowSessionApiTests(TestCase):
         session2 = sample_show_session()
 
         res = self.client.get(
-            SHOW_SESSION_URL, {"astronomy_show": str(session1.astronomy_show.id)}
+            SHOW_SESSION_URL, {
+                "astronomy_show": str(session1.astronomy_show.id)
+            }
         )
 
         self.assertEqual(res.status_code, status.HTTP_200_OK)
@@ -222,7 +227,9 @@ class AuthenticatedReservationApiTests(TestCase):
 
     def test_reservation_list_limited_to_user(self):
         reservation1 = sample_reservation(self.user)
-        reservation2 = sample_reservation(sample_user(email="other@example.com"))
+        reservation2 = sample_reservation(
+            sample_user(email="other@example.com")
+        )
         sample_ticket(reservation1, sample_show_session())
         sample_ticket(reservation2, sample_show_session())
 
