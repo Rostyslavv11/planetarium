@@ -45,6 +45,7 @@ MANIFEST
 .idea/
 django_planetarium/__pycache__/settings.cpython-314.pyc
 dump.json
+/staticfiles/
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
